@@ -16,6 +16,19 @@ fn nav_link(label: &str, path: &str, current_page: &str, page: &str) -> Markup {
     }
 }
 
+fn navigation(current_page: &str) -> Markup {
+    html! {
+        nav aria-label="Main navigation" {
+            ul {
+                (nav_link("Home", "/", current_page, "home"))
+                (nav_link("About", "about/", current_page, "about"))
+                (nav_link("Projects", "projects/", current_page, "projects"))
+                (nav_link("Contact", "contact/", current_page, "contact"))
+            }
+        }
+    }
+}
+
 pub fn render(current_page: &str) -> Markup {
     html! {
         header class="site-header" {
@@ -28,13 +41,18 @@ pub fn render(current_page: &str) -> Markup {
                 span { "Matteo Pauroso" }
             }
 
-            nav aria-label="Main navigation" {
-                ul {
-                    (nav_link("Home", "/", current_page, "home"))
-                    (nav_link("About", "about/", current_page, "about"))
-                    (nav_link("Projects", "projects/", current_page, "projects"))
-                    (nav_link("Contact", "contact/", current_page, "contact"))
+            div class="desktop-navigation" {
+                (navigation(current_page))
+            }
+
+            details class="mobile-menu" {
+                summary aria-label="Toggle navigation" {
+                    span class="material-symbols-outlined" aria-hidden="true" {
+                        "menu"
+                    }
                 }
+
+                (navigation(current_page))
             }
         }
     }

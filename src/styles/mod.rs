@@ -7,6 +7,7 @@ pub mod typography;
 
 pub fn global() -> String {
     [
+        layout::import_icons(),
         typography::import_font(),
         colors::stylesheet(),
         tokens::stylesheet(),

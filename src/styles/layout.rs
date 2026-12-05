@@ -1,5 +1,9 @@
 use super::tokens;
 
+pub fn import_icons() -> String {
+    "@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined');".to_string()
+}
+
 pub fn stylesheet() -> String {
     format!(
         r#"
@@ -12,6 +16,7 @@ pub fn stylesheet() -> String {
         }}
 
         .site-header {{
+            position: relative;
             width: min(var(--content-width), calc(100% - var(--space-12)));
             margin-inline: auto;
             padding-block: var(--space-6);
@@ -39,6 +44,14 @@ pub fn stylesheet() -> String {
             object-fit: contain;
         }}
 
+        .desktop-navigation {{
+            display: block;
+        }}
+
+        .mobile-menu {{
+            display: none;
+        }}
+
         .site-header nav ul {{
             display: flex;
             align-items: center;
@@ -55,12 +68,14 @@ pub fn stylesheet() -> String {
         }}
 
         .site-header nav a:hover,
-        .site-header nva a[aria-current="page"] {{
+        .site-header nav a[aria-current="page"] {{
             color: var(--color-aqua);
         }}
 
-        .site-header nav a[aria-current="page"] {{
-            color: var(--color-aqua)
+        .site-header nav a:focus-visible {{
+            outline: 2px solid var(--color-aqua);
+            outline-offset: 4px;
+            border-radius: 2px;
         }}
 
         main {{
@@ -105,8 +120,65 @@ pub fn stylesheet() -> String {
 
         @media (max-width: {}) {{
             .site-header {{
+                flex-direction: row;
+                align-items: center;
+            }}
+
+            .desktop-navigation {{
+                display: none;
+            }}
+
+            .mobile-menu {{
+                display: block;
+                position: relative;
+            }}
+
+            .mobile-menu summary {{
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 8px;
+                cursor: pointer;
+                list-style: none;
+            }}
+
+            .mobile-menu summary::-webkit-details-marker {{
+                display: none;
+            }}
+
+            .mobile-menu summary::marker {{
+                content: "";
+            }}
+
+            .mobile-menu .material-symbols-outlined {{
+                font-size: 24px;
+                line-height: 1;
+                color: var(--color-foreground);
+            }}
+
+            .mobile-menu summary:focus-visible {{
+                outline: 2px solid var(--color-aqua);
+                outline-offset: 4px;
+                border-radius: 2px;
+            }}
+
+            .mobile-menu nav {{
+                position: absolute;
+                top: calc(100% + var(--space-2));
+                right: 0;
+                z-index: 10;
+                min-width: 180px;
+                padding: var(--space-4);
+
+                background: var(--color-background);
+                border: 1px solid var(--color-border);
+                border-radius: var(--space-2);
+            }}
+
+            .mobile-menu nav ul {{
                 flex-direction: column;
                 align-items: flex-start;
+                gap: var(--space-4);
             }}
 
             main {{
