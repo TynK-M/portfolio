@@ -11,6 +11,14 @@ pub fn render(
 ) -> Markup {
     let url = crate::config::absolute_url(path);
 
+    let current_page = match path {
+        "" | "/" => "home",
+        "about/" => "about",
+        "projects/" => "projects",
+        "contact/" => "contact",
+        _ => "",
+    };
+
     html! {
         (DOCTYPE)
         html lang="en" {
@@ -43,7 +51,7 @@ pub fn render(
             }
 
             body {
-                (header::render())
+                (header::render(current_page))
 
                 main {
                     (content)

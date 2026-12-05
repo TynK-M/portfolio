@@ -1,6 +1,22 @@
 use maud::{Markup, html};
 
-pub fn render() -> Markup {
+fn nav_link(label: &str, path: &str, current_page: &str, page: &str) -> Markup {
+    html! {
+        li {
+            @if current_page == page {
+                a href=(crate::config::url(path)) aria-current="page" {
+                    (label)
+                }
+            } @else {
+                a href=(crate::config::url(path)) {
+                    (label)
+                }
+            }
+        }
+    }
+}
+
+pub fn render(current_page: &str) -> Markup {
     html! {
         header class="site-header" {
             a class="site-logo" href=(crate::config::url("/")) {
@@ -14,15 +30,10 @@ pub fn render() -> Markup {
 
             nav aria-label="Main navigation" {
                 ul {
-                    li {
-                        a href=(crate::config::url("about/")) { "About" }
-                    }
-                    li {
-                        a href=(crate::config::url("projects/")) { "Projects" }
-                    }
-                    li {
-                        a href=(crate::config::url("contact/")) { "Contact" }
-                    }
+                    (nav_link("Home", "/", current_page, "home"))
+                    (nav_link("About", "about/", current_page, "about"))
+                    (nav_link("Projects", "projects/", current_page, "projects"))
+                    (nav_link("Contact", "contact/", current_page, "contact"))
                 }
             }
         }

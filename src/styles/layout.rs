@@ -50,10 +50,17 @@ pub fn stylesheet() -> String {
 
         .site-header nav a {{
             color: var(--color-muted);
+            text-decoration: none;
+            transition: color 150ms ease;
         }}
 
-        .site-header nav a:hover {{
+        .site-header nav a:hover,
+        .site-header nva a[aria-current="page"] {{
             color: var(--color-aqua);
+        }}
+
+        .site-header nav a[aria-current="page"] {{
+            color: var(--color-aqua)
         }}
 
         main {{
