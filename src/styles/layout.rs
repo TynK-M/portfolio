@@ -1,9 +1,5 @@
 use super::tokens;
 
-pub fn import_icons() -> String {
-    "@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined');".to_string()
-}
-
 pub fn stylesheet() -> String {
     format!(
         r#"
