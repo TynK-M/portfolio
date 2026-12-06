@@ -19,7 +19,7 @@ pub fn render() -> Markup {
                             target="_blank"
                             rel="noopener noreferrer" {
                                 img
-                                    src="https://cdn.simpleicons.org/github/ebdbb2"
+                                    src=(crate::config::url("icons/github.svg"))
                                     alt=""
                                     width="24"
                                     height="24";
@@ -33,7 +33,7 @@ pub fn render() -> Markup {
                             target="_blank"
                             rel="noopener noreferrer" {
                                 img
-                                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linkedin/linkedin-original.svg"
+                                    src=(crate::config::url("icons/linkedin.svg"))
                                     alt=""
                                     width="24"
                                     height="24";

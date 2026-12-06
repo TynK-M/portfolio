@@ -10,7 +10,7 @@ pub fn render(repository: &Repository) -> Markup {
                         target="_blank"
                         rel="noopener noreferrer" {
                         img
-                            src="https://cdn.simpleicons.org/github/a89984"
+                            src=(crate::config::url("icons/github.svg"))
                             alt="GitHub"
                             width="24"
                             height="24";
