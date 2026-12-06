@@ -1,5 +1,22 @@
 pub fn import_font() -> String {
-    "@import url('https://fonts.googleapis.com/css2?family=Ubuntu+Mono:wght@400;500;700&display=swap');".to_string()
+    r#"
+    @font-face {
+        font-family: 'Ubuntu Mono';
+        src: url('/fonts/ubuntu-mono-regular.woff2') format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Ubuntu Mono';
+        src: url('/fonts/ubuntu-mono-bold.woff2') format('woff2');
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+    }
+    "#
+    .to_string()
 }
 
 pub fn stylesheet() -> String {
