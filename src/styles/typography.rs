@@ -1,22 +1,25 @@
 pub fn import_font() -> String {
-    r#"
-    @font-face {
-        font-family: 'Ubuntu Mono';
-        src: url('/fonts/ubuntu-mono-regular.woff2') format('woff2');
-        font-weight: 400;
-        font-style: normal;
-        font-display: swap;
-    }
+    format!(
+        r#"
+        @font-face {{
+            font-family: 'Ubuntu Mono';
+            src: url('{regular}') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }}
 
-    @font-face {
-        font-family: 'Ubuntu Mono';
-        src: url('/fonts/ubuntu-mono-bold.woff2') format('woff2');
-        font-weight: 700;
-        font-style: normal;
-        font-display: swap;
-    }
-    "#
-    .to_string()
+        @font-face {{
+            font-family: 'Ubuntu Mono';
+            src: url('{bold}') format('woff2');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }}
+        "#,
+        regular = crate::config::url("fonts/ubuntu-mono-regular.woff2"),
+        bold = crate::config::url("fonts/ubuntu-mono-bold.woff2"),
+    )
 }
 
 pub fn stylesheet() -> String {
