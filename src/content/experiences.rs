@@ -13,7 +13,7 @@ pub const EXPERIENCES: &[Experience] = &[
         company: "Octo Telematics",
         employment_type: EmploymentType::FullTime,
         period: "Jan 2026 - Apr 2026",
-        description: "Experience in the Integration team, developing backend solutions in Java, Python, and TypeScript for the maintenance and evolution of internal applications.
+        description: "Experience in the Integration team, developing backend solutions in Java, Python, and TypeScript for the maintenance and evolution of internal applications.
 
         Design and implementation of distributed services, integration between enterprise systems, and optimization of operational workflows.",
     },
