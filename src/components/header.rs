@@ -47,7 +47,12 @@ pub fn render(current_page: &str) -> Markup {
 
             details class="mobile-menu" {
                 summary aria-label="Toggle navigation" {
-                    img src=(crate::config::url("/icons/menu.svg")) alt="" aria-hidden="true";
+                    img
+                        src=(crate::config::url("/icons/menu.svg"))
+                        alt=""
+                        aria-hidden="true"
+                        width="32"
+                        height="32";
                 }
 
                 (navigation(current_page))
