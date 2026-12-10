@@ -4,7 +4,7 @@ pub fn stylesheet() -> String {
             display: flex;
             flex-direction: column;
             gap: var(--space-4);
-            padding: var(--space-8) 0;
+            padding: var(--space-2) 0;
         }
 
         .hero h1 {
