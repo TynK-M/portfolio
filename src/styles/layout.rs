@@ -80,28 +80,6 @@ pub fn stylesheet() -> String {
             padding-top: var(--hero-padding-top);
         }}
 
-        .hero {{
-            margin-bottom: var(--space-8);
-        }}
-
-        .hero h1 {{
-            max-width: var(--content-width);
-            margin-bottom: var(--space-6);
-        }}
-
-        .hero p {{
-            max-width: var(--text-width);
-            font-size: var(--font-size-large);
-        }}
-
-        section:not(.hero) {{
-            margin-bottom: var(--space-16);
-        }}
-
-        section:not(.hero) h2 {{
-            margin-bottom: var(--space-6);
-        }}
-
         footer {{
             width: min(var(--content-width), calc(100% - var(--space-12)));
             margin: var(--space-24) auto 0;

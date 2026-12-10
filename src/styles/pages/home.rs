@@ -4,17 +4,20 @@ pub fn stylesheet() -> String {
             display: flex;
             flex-direction: column;
             gap: var(--space-4);
+            margin-bottom: var(--space-8);
             padding: var(--space-2) 0;
         }
 
         .hero h1 {
-            margin: 0;
+            max-width: var(--content-width);
+            margin: 0 0 var(--space-2);
             font-size: clamp(2.5rem, 6vw, 4rem);
             line-height: 1.1;
         }
 
         .hero p {
-            max-width: 640px;
+            max-width: var(--text-width);
+            font-size: var(--font-size-large);
             line-height: 1.7;
         }
 
@@ -25,10 +28,12 @@ pub fn stylesheet() -> String {
             margin-top: var(--space-2);
         }
 
-        .intro,
-        .interests,
-        .contact-cta {
-            margin-top: var(--space-4);
+        section:not(.hero) {
+            margin-bottom: var(--space-16);
+        }
+
+        section:not(.hero) h2 {
+            margin-bottom: var(--space-6);
         }
 
         .intro p,
@@ -105,6 +110,7 @@ pub fn stylesheet() -> String {
             .hero-actions {
                 flex-direction: column;
                 align-items: flex-start;
+                gap: var(--space-3);
             }
         }
     "#
