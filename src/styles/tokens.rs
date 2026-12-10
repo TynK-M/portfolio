@@ -24,8 +24,8 @@ pub const LINE_HEIGHT_BASE: &str = "1.7";
 pub const LINE_HEIGHT_HEADING: &str = "1.1";
 
 pub const BREAKPOINT_MOBILE: &str = "600px";
-pub const HERO_PADDING_TOP: &str = "18vh";
-pub const HERO_PADDING_TOP_MOBILE: &str = "12vh";
+pub const HERO_PADDING_TOP: &str = "1vh";
+pub const HERO_PADDING_TOP_MOBILE: &str = "1vh";
 
 pub fn stylesheet() -> String {
     format!(

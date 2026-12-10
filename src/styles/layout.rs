@@ -81,7 +81,7 @@ pub fn stylesheet() -> String {
         }}
 
         .hero {{
-            margin-bottom: var(--space-24);
+            margin-bottom: var(--space-8);
         }}
 
         .hero h1 {{
