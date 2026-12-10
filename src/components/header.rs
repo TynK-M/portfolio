@@ -34,7 +34,7 @@ pub fn render(current_page: &str) -> Markup {
         header class="site-header" {
             a class="site-logo" href=(crate::config::url("/")) {
                 img
-                    src=(crate::config::url("logo.png"))
+                    src=(crate::config::url("logo.webp"))
                     alt=""
                     width="32"
                     height="32";
