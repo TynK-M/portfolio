@@ -44,6 +44,19 @@ pub fn render(
                 meta name="twitter:title" content=(title);
                 meta name="twitter:description" content=(description);
 
+                link
+                    rel="preload"
+                    href=(crate::config::url("fonts/ubuntu-mono-regular.woff2"))
+                    as="font"
+                    type="font/woff2"
+                    crossorigin="anonymous";
+                link
+                    rel="preload"
+                    href=(crate::config::url("fonts/ubuntu-mono-bold.woff2"))
+                    as="font"
+                    type="font/woff2"
+                    crossorigin="anonymous";
+
                 style {
                     (PreEscaped(styles::global()))
                     (PreEscaped(page_styles))
